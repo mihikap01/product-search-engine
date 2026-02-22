@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Search</title>
+</head>
+<body>
+    <h1>Product Search</h1>
+    <form method="POST" action="/">
+        <input type="text" name="search_query" placeholder="Enter a product name">
+        <button type="submit">Search</button>
+        <!-- Inside the <form> element in index.html -->
+        <select name="search_option">
+            <option value="bert">Bert text embeddings results only</option>
+            <option value="roberta">Roberta text embeddings results only</option>
+            <option value="bert+image">Bert + Image</option>
+            <option value="roberta+image">Roberta + Image</option>
+        </select>
+
+
+    </form>
+
+    {% if results %}
+    <h2>Search Results:</h2>
+    <ul>
+        {% for result in results %}
+        <li>
+            <h3>{{ result.product_name }}</h3>
+            <p>{{ result.description }}</p>
+            <p>Discounted Price: {{ result.discounted_price }}</p>
+            <p>Retail Price: {{ result.retail_price }}</p>
+            <img src="{{ result.image }}" alt="Product Image">
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+</html>

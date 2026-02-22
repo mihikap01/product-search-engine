@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+    <style>
+        .result-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 20px;
+        }
+        .result-item img {
+            max-width: 200px;
+            max-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search Results</h1>
+
+    {% if results %}
+        {% for result in results %}
+            <div class="result-item">
+                <h2>{{ result['product_name'] }}</h2>
+                {% if result['image'] %}
+                    <img src="{{ result['image'] }}" alt="Image for {{ result['product_name'] }}">
+                {% endif %}
+                <p>{{ result['description'] }}</p>
+                {% if result.get('is_image_result') %}
+                    <p>This is an image result.</p>
+                {% endif %}
+                <p>Discounted Price: {{ result['discounted_price'] }}</p>
+                <p>Retail Price: {{ result['retail_price'] }}</p>
+                {% if result.get('distance') %}
+                    <p>Similarity Distance: {{ '%0.2f' | format(result['distance']) }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No results found.</p>
+    {% endif %}
+
+    <a href="/">New Search</a>
+</body>
+</html>

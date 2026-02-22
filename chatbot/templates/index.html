@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#chat-form").submit(function(event) {
+                event.preventDefault();
+                var query = $("#query").val();
+                $.ajax({
+                    url: "/chat",
+                    method: "POST",
+                    data: JSON.stringify({"query": query}),
+                    contentType: "application/json",
+                    success: function(response) {
+                        $("#chat-history").append("<p><strong>User:</strong> " + query + "</p>");
+                        $("#chat-history").append("<p><strong>Assistant:</strong> " + response.answer + "</p>");
+                        $("#query").val("");
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Chatbot</h1>
+    <div id="chat-history"></div>
+    <form id="chat-form">
+        <input type="text" id="query" name="query" placeholder="Enter your query">
+        <button type="submit">Send</button>
+    </form>
+</body>
+</html>
